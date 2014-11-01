@@ -1,5 +1,5 @@
 # Crater Dog Technologies™ Maven Parent POMs
-These maven POM projects provide a starter set of parent pom.xml files for use in creating new, open source ready, maven projects. Each one includes a typical set of dependencies related to a specific type of project. For a tutorial on how to use these parent pom.xml files to "jump start" your maven/java based open source project, click here.
+These maven POM projects provide a starter set of parent pom.xml files for use in creating new, open source ready, maven projects. Each one includes a typical set of dependencies related to a specific type of project. For a tutorial on how to use these parent pom.xml files to "jump start" your maven/java based open source project, click [here](https://github.com/craterdog/maven-parent-poms/wiki/Jump-Starting-Your-Maven-Java-Open-Source-Project).
 
 ## Root Parent POM
 The *root* project provides a root level pom.xml file that is inherited by all other parent pom.xml files that are provided by this git repository. This root pom.xml file defines dependencies on the following projects:
