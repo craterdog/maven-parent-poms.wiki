@@ -9,8 +9,8 @@ These maven POM projects provide a starter set of parent pom.xml files for use i
  * [Java Web Service Parent POM](#java-web-service-parent-pom)
 
 ## Release Notes
- * [maven-parent-poms 3.7 November 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-37-november-2014)
- * [maven-parent-poms 3.6 October 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-36-october-2014)
+ * [Release 3.7 November 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-37-november-2014)
+ * [Release 3.6 October 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-36-october-2014)
  * [earlier releases...](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes)
 
 ## Root Parent POM
