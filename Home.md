@@ -9,8 +9,9 @@ These maven POM projects provide a starter set of parent pom.xml files for use i
  * [Java Web Service Parent POM](#java-web-service-parent-pom)
 
 ## Release Notes
- * [maven-parent-poms 3.6 October 2014](https://github.com/craterdog/maven-parent-poms/wiki/Maven-Parent-POMs-Release-Notes-3.6)
- * [maven-parent-poms 3.7 November 2014](https://github.com/craterdog/maven-parent-poms/wiki/Maven-Parent-POMs-Release-Notes-3.7)
+ * [maven-parent-poms 3.7 November 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-37-november-2014)
+ * [maven-parent-poms 3.6 October 2014](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes#release-36-october-2014)
+ * [earlier releases...](https://github.com/craterdog/maven-parent-poms/wiki/Release-Notes)
 
 ## Root Parent POM
 The *root* project provides a root level pom.xml file that is inherited by all other parent pom.xml files that are provided by this git repository. This root pom.xml file defines dependencies on the following projects:
