@@ -2,11 +2,11 @@
 These maven POM projects provide a starter set of parent pom.xml files for use in creating new, open source ready, maven projects. Each one includes a typical set of dependencies related to a specific type of project. For a tutorial on how to use these parent pom.xml files to "jump start" your maven/java based open source project, click [here](https://github.com/craterdog/maven-parent-poms/wiki/Jump-Starting-Your-Maven-Java-Open-Source-Project).
 
 ## Table of Contents
- * [Release Notes](#Release-Notes)
- * [Root Parent POM](#Root-Parent-POM)
- * [Java API Parent POM](#Java-API-Parent-POM)
- * [Java POJO Parent POM](#Java-POJO-Parent-POM)
- * [Java Web Service Parent POM](#Java-Web-Service-Parent-POM)
+ * [Release Notes](#release-notes)
+ * [Root Parent POM](#root-parent-pom)
+ * [Java API Parent POM](#java-api-parent-pom)
+ * [Java POJO Parent POM](#java-pojo-parent-pom)
+ * [Java Web Service Parent POM](#java-web-service-parent-pom)
 
 ## Release Notes
  * maven-parent-poms 3.6 October 2014
