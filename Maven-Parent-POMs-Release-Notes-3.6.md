@@ -1,0 +1,1 @@
+This is the first stable release of the maven-parent-poms project.
