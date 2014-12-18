@@ -12,7 +12,7 @@ maven pom.xml file:
 
 The parent pom.xml file artifacts for this project are available from the _Maven Central Repository_.
 
-### Multi-Module Maven Projects
+### Multi-Module Projects
 Often a project will be structured as a multi-module maven project so that each subproject is maintained and released together. If the sub-projects are of different types they each require a different parent pom.xml file containing the dependencies that are appropriate for that type of project.  The parent pom.xml files provided by this _GitHub_ project can be used as the parent pom.xml files for sub-projects as well, with one important addition to the declaration. For example, if one of the sub-projects defines Java POJOs, the following should be used to define its parent POM:
 ```xml
     <parent>
