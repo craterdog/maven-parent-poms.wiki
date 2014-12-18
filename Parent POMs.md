@@ -1,4 +1,4 @@
-### Root Parent POM
+### Root
 The *root* project provides a root level pom.xml file that is inherited by all other parent pom.xml files that are provided by this git repository. This root pom.xml file defines dependencies on the following projects:
  * Plugins
    * maven-source-plugin (with attach source)
@@ -16,7 +16,7 @@ To use it to create a new parent pom.xml file, simply include the following bloc
         <version>3.6</version>
     </parent>
 ```
-### Java API Parent POM
+### Java API
 The *java-api* project provides a parent pom.xml file that can be inherited by Java projects that define only interfaces and entities that contain no testable methods. This parent pom.xml file defines dependencies on the following projects:
  * Spring Framework
    * spring-core (commons-logging excluded)
@@ -45,7 +45,7 @@ To use it as the parent POM for this type of project, simply include the followi
         <version>3.6</version>
     </parent>
 ```
-### Java POJO Parent POM
+### Java POJO
 The *java-pojo* project provides a parent pom.xml file that can be inherited by Java projects that define only "plain old Java objects" or POJOs.  These projects typically contain Java classes that will be used as beans within a Spring application. This parent pom.xml inherits the dependencies defined above for the java-api pom.xml file and also defines dependencies on the following additional projects:
  * Spring Framework
    * spring-context-support
@@ -72,7 +72,7 @@ To use it as the parent POM for this type of project, simply include the followi
 ```
 Note, the pom.xml file for the *java-pojo* project actually inherits from the pom.xml file for the *java-api* project and shares all of its definitions and dependencies.
 
-### Java Web Service Parent POM
+### Java Web Service
 The *java-web-service* project provides a parent pom.xml file that can be inherited by Java projects that define only RESTful web service resources. This parent pom.xml inherits the dependencies defined above for the java-api and java-pojo pom.xml files and also defines dependencies on the following additional projects:
  * Spring Framework
    * spring-web
