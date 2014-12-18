@@ -8,7 +8,7 @@
    * [Contributing to the Project](https://github.com/craterdog/maven-parent-poms/wiki/getting-started#contributing-to-the-project)
 
  * [POMs](https://github.com/craterdog/maven-parent-poms/wiki/poms)
-   * [`root`](https://github.com/craterdog/maven-parent-poms/wiki/poms#root)
-   * [`java-api`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-api)
-   * [`java-pojo`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-pojo)
-   * [`java-web-service`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-web-service)
+   * [`root-parent-pom`](https://github.com/craterdog/maven-parent-poms/wiki/poms#root-parent-pom)
+   * [`java-api-parent-pom`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-api-parent-pom)
+   * [`java-pojo-parent-pom`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-pojo-parent-pom)
+   * [`java-web-service-parent-pom`](https://github.com/craterdog/maven-parent-poms/wiki/poms#java-web-service-parent-pom)
