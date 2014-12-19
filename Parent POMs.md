@@ -1,5 +1,5 @@
 ### Root
-The *root* project provides a root level pom.xml file that is inherited by all other parent pom.xml files that are provided by this git repository. This root pom.xml file defines dependencies on the following projects:
+The *root* project provides a root level pom.xml file that is inherited by all other parent pom.xml files that are provided by this git repository. This root `pom.xml` file defines dependencies on the following projects:
  * Plugins
    * maven-source-plugin (with attach source)
    * maven-javadoc-plugin
@@ -8,16 +8,16 @@ The *root* project provides a root level pom.xml file that is inherited by all o
    * maven-deploy-plugin
    * maven-gpg-plugin (only when a passphrase is passed)
 
-To use it to create a new parent pom.xml file, simply include the following block in your new parent pom.xml file:
+To use it to create a new parent `pom.xml` file, simply include the following block in your new parent `pom.xml` file:
 ```xml
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>root</artifactId>
-        <version>3.6</version>
+        <version>x.y</version>
     </parent>
 ```
 ### Java API
-The *java-api* project provides a parent pom.xml file that can be inherited by Java projects that define only interfaces and entities that contain no testable methods. This parent pom.xml file defines dependencies on the following projects:
+The *java-api* project provides a parent pom.xml file that can be inherited by Java projects that define only interfaces and entities that contain no testable methods. This parent `pom.xml` file defines dependencies on the following projects:
  * Spring Framework
    * spring-core (commons-logging excluded)
    * spring-expression
@@ -42,7 +42,7 @@ To use it as the parent POM for this type of project, simply include the followi
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>java-api</artifactId>
-        <version>3.6</version>
+        <version>x.y</version>
     </parent>
 ```
 ### Java POJO
@@ -67,7 +67,7 @@ To use it as the parent POM for this type of project, simply include the followi
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>java-pojo</artifactId>
-        <version>3.6</version>
+        <version>x.y</version>
     </parent>
 ```
 Note, the pom.xml file for the *java-pojo* project actually inherits from the pom.xml file for the *java-api* project and shares all of its definitions and dependencies.
@@ -89,7 +89,7 @@ To use it as the parent POM for this type of project, simply include the followi
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>java-web-service</artifactId>
-        <version>3.6</version>
+        <version>x.y</version>
     </parent>
 ```
 Similarly, the pom.xml file for the *java-web-service* project actually inherits from the pom.xml file for the *java-pojo* project and shares all of its definitions and dependencies.
