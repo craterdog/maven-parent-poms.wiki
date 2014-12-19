@@ -1,4 +1,4 @@
-### Why don't the `pom.xml` files in the sub-projects of a multi-module maven project reference the aggregator `pom.xml` as their parents?
+### Why don't the pom.xml files in the sub-projects of a multi-module maven project reference the aggregator pom.xml as their parents?
 That is how most example multi-module maven projects are shown on the Internet. However, if you think about it, that approach doesn't really make sense for most multi-module projects. The reason is that each sub-project implements a different part of the application architecture, for example:
  * user interface
  * RESTful web resources
