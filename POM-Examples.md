@@ -17,7 +17,6 @@ The following example shows a simple `pom.xml` file for a multi-module Java proj
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>root</artifactId>
         <version>3.7</version>
-        <relativePath />
     </parent>
 
     <groupId>com.xyzcorp.my-cool-web-service</groupId>
