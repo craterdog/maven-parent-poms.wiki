@@ -183,13 +183,47 @@ $ cd ..
     ```
 
 1. Create a link to the latest version and commit the changes:
+
+    ```
 $ ln -s ./${version} latest
 $ git add ${version} latest
 $ git commit -m "Added ${repository} version ${version} of the javadocs."
 $ git push origin gh-pages
     ```
 
-1. Now, the javadocs for the latest release are available at your `GitHub` site: http://${project}.github.io/${repository}/latest/index.html
+1. The new directory structure will look something like this example:
+
+    ```
+java-core-interfaces/
+├── 3.1
+│   ├── allclasses-frame.html
+│   ├── allclasses-noframe.html
+│   ├── constant-values.html
+│   ├── craterdog
+│   │   └── core
+│   │       ├── Composite.html
+│   │       ├── Sequential.html
+│   │       ├── class-use
+│   │       │   ├── Composite.html
+│   │       │   └── Sequential.html
+│   │       ├── package-frame.html
+│   │       ├── package-summary.html
+│   │       ├── package-tree.html
+│   │       └── package-use.html
+│   ├── deprecated-list.html
+│   ├── help-doc.html
+│   ├── index-all.html
+│   ├── index.html
+│   ├── overview-tree.html
+│   ├── package-list
+│   ├── script.js
+│   └── stylesheet.css
+└── latest -> ./3.1
+    ```
+    Notice that the latest link can be made to point to each new release while keeping earlier releases in tact.
+
+1. Now, the javadocs for the latest release are available at your _GitHub_ site: http://${project}.github.io/${repository}/latest/index.html
+
     For example, http://craterdog.github.io/java-collection-framework/latest/index.html
 
 ### Tying It All Together
