@@ -39,7 +39,58 @@ $ git push origin master
 ```
 
 ### Creating a SonaType Account
-TBD
+To be able to publish your open source Java artifacts in the [Maven Central Repository](http://maven.org) you must first create a new account with [SonaType](http://central.sonatype.org), the organization that manages the repository. The detailed instructions on how to do this are listed [here](http://central.sonatype.org/pages/ossrh-guide.html), but the following steps are involved:
+ 1. Request a new JIRA account by clicking on this link and filling in your information: https://issues.sonatype.org/secure/Signup!default.jspa
+ 1. Create a ticket requesting a new project by clicking on the following link and entering your project information (note, you generally only need one SonaType project for your company, for example, "com.craterdog": https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134
+ 1. It will take a day or two to validate and setup your new project so be patient and wait for the confirmation email before attempting to use it.
+ 1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](http://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
+ 1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
+ 1. You will also need to configure some things in your local `~/.m2/settings.xml` file.
+```xml
+<settings
+        xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+
+    <servers>
+        <server>
+            <id>ossrh</id>
+            <username>myJIRAaccount</username>
+            <password>aLongStringOfPreferablyRandomCharacters</password>
+        </server>
+    </servers>
+
+    <profiles>
+        <profile>
+            <id>ossrh</id>
+            <properties>
+                <gpg.executable>gpg2</gpg.executable>
+                <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
+                <repository-id>ossrh</repository-id>
+                <repository-snapshot-url>
+                    https://oss.sonatype.org/content/repositories/snapshots
+                </repository-snapshot-url>
+                <repository-release-url>
+                    https://oss.sonatype.org/service/local/staging/deploy/maven2
+                </repository-release-url>
+            </properties>
+        </profile>
+        <profile>
+            <id>removeEncoding</id>
+            <properties>
+                <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+                <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+            </properties>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>ossrh</activeProfile>
+        <activeProfile>removeEncoding</activeProfile>
+    </activeProfiles>
+
+</settings>
+```
 
 ### Generating a New Release
 TBD
