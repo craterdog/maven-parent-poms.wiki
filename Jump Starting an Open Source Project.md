@@ -1,3 +1,15 @@
+### Table of Contents
+ * [Background](#background)
+ * [Creating a Personal GitHub Account](#creating-a-personal-github-account)
+ * [Creating a New GitHub Organization](#creating-a-new-github-organization)
+ * [Some Things to Think About Up Front](#some-things-to-think-about-up-front)
+ * [Creating a New GitHub Repository](#creating-a-new-github-repository)
+ * [Creating a SonaType Account](#creating-a-sonatype-account)
+ * [Generating a New Release](#generating-a-new-release)
+ * [Publishing the JavaDocs](#publishing-the-javadocs)
+ * [Tying it All Together](#tying-it-all-together)
+
+### Background
 Creating a new maven based open source project is not difficult, but there are some technical aspects that you must get correct or the [Maven Central Repository](http://maven.org) will reject the artifacts being published. This tutorial covers most of the steps needed to "jump start" your own open source maven project. Note, that this tutorial only focusses on the technical challenges of creating an open source project. A lot of its success depends on how well you "market" your project. For some excellent guidelines on that aspect see http://www.barryclark.co/starting-an-open-source-project/.
 
 ### Creating a Personal GitHub Account
@@ -44,7 +56,7 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
  1. Create a ticket requesting a new project by clicking on the following link and entering your project information (note, you generally only need one SonaType project for your company, for example, "com.craterdog": https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134
  1. It will take a day or two to validate and setup your new project so be patient and wait for the confirmation email before attempting to use it.
  1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](http://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
- 1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
+ 1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate and configure a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
  1. You will also need to configure some things in your local `~/.m2/settings.xml` file.
 ```xml
 <settings
@@ -93,6 +105,9 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 ```
 
 ### Generating a New Release
+TBD
+
+### Publishing the JavaDocs
 TBD
 
 ### Tying It All Together
