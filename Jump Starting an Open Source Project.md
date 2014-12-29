@@ -42,8 +42,8 @@ Once you have figured out what projects you want to publish, the following steps
 1. Clone the empty repository to your local file system:
 
     ```
-    $ clone https://github.com/${MyUserName}/${MyProjectName}.git
-    $ cd ${MyProjectName}
+$ clone https://github.com/${MyUserName}/${MyProjectName}.git
+$ cd ${MyProjectName}
     ```
 
 1. Copy your existing project code into the new local repository directory.
@@ -51,9 +51,9 @@ Once you have figured out what projects you want to publish, the following steps
 1. Commit the changes to the repository and push them out to _GitHub_:
 
     ```
-    $ git add .  # add the README.md and all new project files to commit list
-    $ git commit -m "Initial version of the project."
-    $ git push origin master
+$ git add .  # add the README.md and all new project files to commit list
+$ git commit -m "Initial version of the project."
+$ git push origin master
     ```
 
 ### Creating a SonaType Account
@@ -67,49 +67,49 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 1. You will also need to configure some things in your local `~/.m2/settings.xml` file:
 
     ```xml
-    <settings
-            xmlns="http://maven.apache.org/SETTINGS/1.1.0"
-            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-            xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
-    
-        <servers>
-            <server>
-                <id>ossrh</id>
-                <username>myJIRAaccount</username>
-                <password>aLongStringOfPreferablyRandomCharacters</password>
-            </server>
-        </servers>
-    
-        <profiles>
-            <profile>
-                <id>ossrh</id>
-                <properties>
-                    <gpg.executable>gpg2</gpg.executable>
-                    <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
-                    <repository-id>ossrh</repository-id>
-                    <repository-snapshot-url>
-                        https://oss.sonatype.org/content/repositories/snapshots
-                    </repository-snapshot-url>
-                    <repository-release-url>
-                        https://oss.sonatype.org/service/local/staging/deploy/maven2
-                    </repository-release-url>
-                </properties>
-            </profile>
-            <profile>
-                <id>removeEncoding</id>
-                <properties>
-                    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-                    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-                </properties>
-            </profile>
-        </profiles>
-    
-        <activeProfiles>
-            <activeProfile>ossrh</activeProfile>
-            <activeProfile>removeEncoding</activeProfile>
-        </activeProfiles>
-    
-    </settings>
+<settings
+        xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+
+    <servers>
+        <server>
+            <id>ossrh</id>
+            <username>myJIRAaccount</username>
+            <password>aLongStringOfPreferablyRandomCharacters</password>
+        </server>
+    </servers>
+
+    <profiles>
+        <profile>
+            <id>ossrh</id>
+            <properties>
+                <gpg.executable>gpg2</gpg.executable>
+                <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
+                <repository-id>ossrh</repository-id>
+                <repository-snapshot-url>
+                    https://oss.sonatype.org/content/repositories/snapshots
+                </repository-snapshot-url>
+                <repository-release-url>
+                    https://oss.sonatype.org/service/local/staging/deploy/maven2
+                </repository-release-url>
+            </properties>
+        </profile>
+        <profile>
+            <id>removeEncoding</id>
+            <properties>
+                <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+                <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+            </properties>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>ossrh</activeProfile>
+        <activeProfile>removeEncoding</activeProfile>
+    </activeProfiles>
+
+</settings>
     ```
 
 ### Generating a New Release
@@ -118,37 +118,79 @@ Once your open source project has been tested you are ready to release a new ver
 1. First, verify that all your javadoc comments are complete and correct. If the javadocs for the project to be released will reference the javadocs of another related project that you or someone else maintains, you can configure your `pom.xml` file to know how to reference those external projects as in the following example `pom.xml` snippet:
 
     ```xml
-        <build>
-            <plugins>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-javadoc-plugin</artifactId>
-                    <version>${maven-javadoc-plugin-version}</version>
-                    <configuration>
-                        <links>
-                            <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
-                            <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
-                        </links>
-                    </configuration>
-                </plugin>
-            </plugins>
-        </build>
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>${maven-javadoc-plugin-version}</version>
+            <configuration>
+                <links>
+                    <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
+                    <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
+                </links>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
     ```
 
 1. Make sure everything in the project is checked into your _GitHub_ repository and that your `pom.xml` files do not contain any `SNAPSHOT` dependencies on projects outside of your project.
 1. Perform the actual release by executing the following commands:
 
     ```
-    $ cd ${MyProjectName}
-    $ mvn -B release:prepare -P release
-    $ mvn release:perform -P release
+$ cd ${MyProjectName}
+$ mvn -B release:prepare -P release
+$ mvn release:perform -P release
     ```
 
     The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _release_ profile defined in the [`java-api/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/java-api/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
 1. Assuming the release was accepted by the central repository, the new released artifacts should be searchable at the following site after about 10 minutes: http://search.maven.org/
 
 ### Publishing the JavaDocs
-TBD
+Among the released artifacts for a Java project is a `jar` file containing the javadocs for the project. But it would be even more useful if we could publish those javadocs to the _GitHub_ site that hosts the source for the project. We can use [_GitHub Pages_](https://help.github.com/categories/github-pages-basics) to do this. The following steps show how:
+
+1. Branch the git repository for your project:
+
+    ```
+$ mkdir javadoc
+$ cd javadoc
+$ git clone git@github.com:craterdog/${repository}.git
+$ cd ${repository}
+$ git checkout --orphan gh-pages  # create an orphaned branch
+$ git rm -rf .  # remove everything in the project
+$ touch .nojekyll  # turn off jekyll to allow symbolic links
+$ git add .nojekyll
+$ git commit -m "Created initial version."
+$ git push origin gh-pages
+    ```
+
+    This step only needs to be done once per git repository. The same branch can then be used there after.
+1. Create a directory for the new version of the javadocs:
+
+    ```
+$ mkdir ${version}
+$ cd ${version}
+    ```
+
+1. Download and extract the latest version of the javadocs for this project:
+
+    ```
+$ curl -o ${jarfile} https://repo1.maven.org/maven2/com/craterdog/${repository}/${aggregator}/${version}/${jarfile}
+$ jar xvf ${jarfile}
+$ rm -rf META* ${jarfile}
+$ cd ..
+    ```
+
+1. Create a link to the latest version and commit the changes:
+$ ln -s ./${version} latest
+$ git add ${version} latest
+$ git commit -m "Added ${repository} version ${version} of the javadocs."
+$ git push origin gh-pages
+    ```
+
+1. Now, the javadocs for the latest release are available at your `GitHub` site: http://${project}.github.io/${repository}/latest/index.html
+    For example, http://craterdog.github.io/java-collection-framework/latest/index.html
 
 ### Tying It All Together
 TBD
