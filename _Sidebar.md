@@ -1,4 +1,5 @@
  * [Home](https://github.com/craterdog/maven-parent-poms/wiki)
+   * [Jump Starting an Open Source Project](https://github.com/craterdog/maven-parent-poms/wiki/Jump-Starting-Your-Maven-Java-Open-Source-Project)
 
  * [Getting Started](https://github.com/craterdog/maven-parent-poms/wiki/getting-started)
    * [Maven Dependencies](https://github.com/craterdog/maven-parent-poms/wiki/getting-started#maven-dependencies)
