@@ -14,98 +14,138 @@ Creating a new maven based open source project is not difficult, but there are s
 
 ### Creating a Personal GitHub Account
 Before you can do anything else you will need a _GitHub_ account. You can create one for free and host multiple _public_ git repositories using that account. For a small fee you can also use it to host private git repositories for projects that are not yet ready for primetime. The following steps walk you through creating your account:
- 1. Go to https://github.com.
- 1. Choose a username and password, and enter your email address, then click on the "Sign up for GitHub" button.
- 1. Select the type of plan you want (free, if you don't need private repositories) and click "Finish sign up".
- 1. You will need to upload your public ssh key to _GitHub_ so that it can be used to authenticate any git requests you make from your local system. This can be done by clicking on the "gear" shaped menu button in the upper right part of your home page and then clicking on "SSH keys" under the "Personal settings" box. For more details on ssh keys see this guide https://help.github.com/articles/generating-ssh-keys.
+
+1. Go to https://github.com.
+1. Choose a username and password, and enter your email address, then click on the "Sign up for GitHub" button.
+1. Select the type of plan you want (free, if you don't need private repositories) and click "Finish sign up".
+1. You will need to upload your public ssh key to _GitHub_ so that it can be used to authenticate any git requests you make from your local system. This can be done by clicking on the "gear" shaped menu button in the upper right part of your home page and then clicking on "SSH keys" under the "Personal settings" box. For more details on ssh keys see this guide https://help.github.com/articles/generating-ssh-keys.
 
 There are some additional things you can do if you want better security. They are documented at the bottom of this article https://help.github.com/articles/signing-up-for-a-new-github-account.
 
 ### Creating a New GitHub Organization
 Rather than tying your open source repositories to your personal account it is better to create a _GitHub Organization_ for your company (or the team of people that will be maintaining it). You will still be the default owner/administrator for the git repositories associated with the organization but then as personnel come and go, the organization provides a stable place to go to find the repositories. The following steps describe how to create a new organization:
- 1. Login to your GitHub account at https://github.com/${MyUserName}.
- 1. Click on the "+" menu item in the upper right corner of the home page and select "New organization".
- 1. Enter the name of the organization and an email address to be used to send any billing notices and receipts. Note, you might want to use an email alias for the organization rather than your personal email address.
- 1. Choose a cost plan for the new organization (free should be fine since the purpose of this organization is to publish open source software) and then click on the "Create organization" button.
- 1. You can then add additional owners and teams for this organization.
+
+1. Login to your GitHub account at https://github.com/${MyUserName}.
+1. Click on the "+" menu item in the upper right corner of the home page and select "New organization".
+1. Enter the name of the organization and an email address to be used to send any billing notices and receipts. Note, you might want to use an email alias for the organization rather than your personal email address.
+1. Choose a cost plan for the new organization (free should be fine since the purpose of this organization is to publish open source software) and then click on the "Create organization" button.
+1. You can then add additional owners and teams for this organization.
 
 ### Some Things to Think About Up Front
 Each open source project should be fairly simple and self-contained. It should not contain a bunch of unrelated code that just got thrown together out of convenience. Think about which parts of your project may be useful to other projects and package them into separate open source projects. That way, other projects can simple include a maven dependency on the artifact(s) from your projects to take advantage of them. Each open source project will have its own git repository and license agreement. Make sure you know which [open source license agreement](http://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses) you want to use before you move on to the next step.
 
 ### Creating a New GitHub Repository
 Once you have figured out what projects you want to publish, the following steps will help you create a new git repository for each one:
- 1. Go to your organization's GitHub site https://github.com/${MyOrganization}.
- 1. Create a new empty git repository within that organization by following the this "how-to" article https://help.github.com/articles/create-a-repo.
- 1. Clone the empty repository to your local file system:
-```
-$ clone https://github.com/${MyUserName}/${MyProjectName}.git
-$ cd ${MyProjectName}
-```
- 1. Copy your existing project code into the new local repository directory.
- 1. Add a README.md file to the root directory for your new project using the [GitHub Mark Down Language](https://help.github.com/articles/github-flavored-markdown/).
- 1. Commit the changes to the repository and push them out to _GitHub_:
-```
-$ git add .  # add the README.md and all new project files to commit list
-$ git commit -m "Initial version of the project."
-$ git push origin master
-```
+
+1. Go to your organization's GitHub site https://github.com/${MyOrganization}.
+1. Create a new empty git repository within that organization by following the this "how-to" article https://help.github.com/articles/create-a-repo.
+1. Clone the empty repository to your local file system:
+
+    ```
+    $ clone https://github.com/${MyUserName}/${MyProjectName}.git
+    $ cd ${MyProjectName}
+    ```
+
+1. Copy your existing project code into the new local repository directory.
+1. Add a README.md file to the root directory for your new project using the [GitHub Mark Down Language](https://help.github.com/articles/github-flavored-markdown/).
+1. Commit the changes to the repository and push them out to _GitHub_:
+
+    ```
+    $ git add .  # add the README.md and all new project files to commit list
+    $ git commit -m "Initial version of the project."
+    $ git push origin master
+    ```
 
 ### Creating a SonaType Account
-To be able to publish your open source Java artifacts in the [Maven Central Repository](http://maven.org) you must first create a new account with [SonaType](http://central.sonatype.org), the organization that manages the repository. The detailed instructions on how to do this are listed [here](http://central.sonatype.org/pages/ossrh-guide.html), but the following steps are involved:
- 1. Request a new JIRA account by clicking on this link and filling in your information: https://issues.sonatype.org/secure/Signup!default.jspa
- 1. Create a ticket requesting a new project by clicking on the following link and entering your project information (note, you generally only need one SonaType project for your company, for example, "com.craterdog": https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134
- 1. It will take a day or two to validate and setup your new project so be patient and wait for the confirmation email before attempting to use it.
- 1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](http://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
- 1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate and configure a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
- 1. You will also need to configure some things in your local `~/.m2/settings.xml` file.
-```xml
-<settings
-        xmlns="http://maven.apache.org/SETTINGS/1.1.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+To be able to publish your open source Java artifacts in the [Maven Central Repository](http://maven.org) you must first create a new account with [SonaType](http://central.sonatype.org), the organization that manages the repository. The detailed instructions on how to do this are listed [here](http://central.sonatype.org/pages/ossrh-guide.html), but the following high level steps are involved:
 
-    <servers>
-        <server>
-            <id>ossrh</id>
-            <username>myJIRAaccount</username>
-            <password>aLongStringOfPreferablyRandomCharacters</password>
-        </server>
-    </servers>
+1. Request a new JIRA account by clicking on this link and filling in your information: https://issues.sonatype.org/secure/Signup!default.jspa
+1. Create a ticket requesting a new project by clicking on the following link and entering your project information (note, you generally only need one SonaType project for your company, for example, "com.craterdog": https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134
+1. It will take a day or two to validate and setup your new project so be patient and wait for the confirmation email before attempting to use it.
+1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](http://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
+1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate and configure a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
+1. You will also need to configure some things in your local `~/.m2/settings.xml` file:
 
-    <profiles>
-        <profile>
-            <id>ossrh</id>
-            <properties>
-                <gpg.executable>gpg2</gpg.executable>
-                <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
-                <repository-id>ossrh</repository-id>
-                <repository-snapshot-url>
-                    https://oss.sonatype.org/content/repositories/snapshots
-                </repository-snapshot-url>
-                <repository-release-url>
-                    https://oss.sonatype.org/service/local/staging/deploy/maven2
-                </repository-release-url>
-            </properties>
-        </profile>
-        <profile>
-            <id>removeEncoding</id>
-            <properties>
-                <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-                <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-            </properties>
-        </profile>
-    </profiles>
-
-    <activeProfiles>
-        <activeProfile>ossrh</activeProfile>
-        <activeProfile>removeEncoding</activeProfile>
-    </activeProfiles>
-
-</settings>
-```
+    ```xml
+    <settings
+            xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+    
+        <servers>
+            <server>
+                <id>ossrh</id>
+                <username>myJIRAaccount</username>
+                <password>aLongStringOfPreferablyRandomCharacters</password>
+            </server>
+        </servers>
+    
+        <profiles>
+            <profile>
+                <id>ossrh</id>
+                <properties>
+                    <gpg.executable>gpg2</gpg.executable>
+                    <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
+                    <repository-id>ossrh</repository-id>
+                    <repository-snapshot-url>
+                        https://oss.sonatype.org/content/repositories/snapshots
+                    </repository-snapshot-url>
+                    <repository-release-url>
+                        https://oss.sonatype.org/service/local/staging/deploy/maven2
+                    </repository-release-url>
+                </properties>
+            </profile>
+            <profile>
+                <id>removeEncoding</id>
+                <properties>
+                    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+                    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+                </properties>
+            </profile>
+        </profiles>
+    
+        <activeProfiles>
+            <activeProfile>ossrh</activeProfile>
+            <activeProfile>removeEncoding</activeProfile>
+        </activeProfiles>
+    
+    </settings>
+    ```
 
 ### Generating a New Release
-TBD
+Once your open source project has been tested you are ready to release a new version of its artifacts to the [Maven Central Repository](http://search.maven.org). The following steps describe how to perform a release:
+
+1. First, verify that all your javadoc comments are complete and correct. If the javadocs for the project to be released will reference the javadocs of another related project that you or someone else maintains, you can configure your `pom.xml` file to know how to reference those external projects as in the following example `pom.xml` snippet:
+
+    ```xml
+        <build>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>${maven-javadoc-plugin-version}</version>
+                    <configuration>
+                        <links>
+                            <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
+                            <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
+                        </links>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </build>
+    ```
+
+1. Make sure everything in the project is checked into your _GitHub_ repository and that your `pom.xml` files do not contain any `SNAPSHOT` dependencies on projects outside of your project.
+1. Perform the actual release by executing the following commands:
+
+    ```
+    $ cd ${MyProjectName}
+    $ mvn -B release:prepare -P release
+    $ mvn release:perform -P release
+    ```
+
+    The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _release_ profile defined in the [`java-api/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/java-api/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
+1. Assuming the release was accepted by the central repository, the new released artifacts should be searchable at the following site after about 10 minutes: http://search.maven.org/
 
 ### Publishing the JavaDocs
 TBD
