@@ -1,8 +1,8 @@
 ### Table of Contents
  * [Background](#background)
+ * [Some Things to Think About Up Front](#some-things-to-think-about-up-front)
  * [Creating a Personal GitHub Account](#creating-a-personal-github-account)
  * [Creating a New GitHub Organization](#creating-a-new-github-organization)
- * [Some Things to Think About Up Front](#some-things-to-think-about-up-front)
  * [Creating a New GitHub Repository](#creating-a-new-github-repository)
  * [Creating a SonaType Account](#creating-a-sonatype-account)
  * [Generating a New Release](#generating-a-new-release)
@@ -11,6 +11,9 @@
 
 ### Background
 Creating a new maven based open source project is not difficult, but there are some technical aspects that you must get correct or the [Maven Central Repository](http://maven.org) will reject the artifacts being published. This tutorial covers most of the steps needed to "jump start" your own open source maven project. Note, that this tutorial only focusses on the technical challenges of creating an open source project. A lot of its success depends on how well you "market" your project. For some excellent guidelines on that aspect see http://www.barryclark.co/starting-an-open-source-project/.
+
+### Some Things to Think About Up Front
+Each open source project should be fairly simple and self-contained. It should not contain a bunch of unrelated code that just got thrown together out of convenience. Think about which parts of your project may be useful to other projects and package them into separate open source projects. That way, other projects can simple include a maven dependency on the artifact(s) from your projects to take advantage of them. Each open source project will have its own git repository and license agreement. Make sure you know which [open source license agreement](http://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses) you want to use before you move on to the next step.
 
 ### Creating a Personal GitHub Account
 Before you can do anything else you will need a _GitHub_ account. You can create one for free and host multiple _public_ git repositories using that account. For a small fee you can also use it to host private git repositories for projects that are not yet ready for primetime. The following steps walk you through creating your account:
@@ -30,9 +33,6 @@ Rather than tying your open source repositories to your personal account it is b
 1. Enter the name of the organization and an email address to be used to send any billing notices and receipts. Note, you might want to use an email alias for the organization rather than your personal email address.
 1. Choose a cost plan for the new organization (free should be fine since the purpose of this organization is to publish open source software) and then click on the "Create organization" button.
 1. You can then add additional owners and teams for this organization.
-
-### Some Things to Think About Up Front
-Each open source project should be fairly simple and self-contained. It should not contain a bunch of unrelated code that just got thrown together out of convenience. Think about which parts of your project may be useful to other projects and package them into separate open source projects. That way, other projects can simple include a maven dependency on the artifact(s) from your projects to take advantage of them. Each open source project will have its own git repository and license agreement. Make sure you know which [open source license agreement](http://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses) you want to use before you move on to the next step.
 
 ### Creating a New GitHub Repository
 Once you have figured out what projects you want to publish, the following steps will help you create a new git repository for each one:
