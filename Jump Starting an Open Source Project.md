@@ -227,4 +227,20 @@ java-core-interfaces/
     For example, http://craterdog.github.io/java-collection-framework/latest/index.html
 
 ### Tying It All Together
-TBD
+A good open source project is easy to understand. The key to its simplicity is how the documentation is organized. Each _GitHub_ project comes with its own wiki. The following tips can be used to tie together the whole project:
+
+1. Start with the `README.md` file. It is displayed on the home page of the project page. Keep it fairly short but use it as a jumping off point to the rest of the documentation including:
+ * javadocs
+ * wiki
+ * release notes
+ * company web site
+
+1. The wiki home page for your project can be created simply by clicking on the "Wiki" link on the right side of your project page. You can also add additional pages with more details. For example, you might add a "Getting Started" page that covers the following topics:
+ * Maven Dependencies
+ * Java Docs
+ * Code Examples
+ * FAQs
+ * Release Notes
+ * Contributing to the Project
+
+1. It is also easy to create a custom side bar that is displayed on the right side of each wiki page by clicking on the "Add a custom side-bar" link. Click [here](https://github.com/craterdog/java-collection-framework/wiki/getting-started) for an example project.
