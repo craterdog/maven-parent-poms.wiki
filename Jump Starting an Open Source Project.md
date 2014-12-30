@@ -229,13 +229,13 @@ java-core-interfaces/
 ### Tying It All Together
 A good open source project is easy to understand. The key to its simplicity is how the documentation is organized. Each _GitHub_ project comes with its own wiki. The following tips can be used to tie together the whole project:
 
-1. Start with the `README.md` file. It is displayed on the home page of the project page. Keep it fairly short but use it as a jumping off point to the rest of the documentation including:
- * javadocs
- * wiki
- * release notes
- * company web site
+1. Start with the `README.md` file. It is displayed on the home page of the project. Keep it fairly short but use it as a jumping off point to the rest of the documentation including:
+ * Java Docs
+ * Project Wiki
+ * Release Notes
+ * Company Web Site
 
-1. The wiki home page for your project can be created simply by clicking on the "Wiki" link on the right side of your project page. You can also add additional pages with more details. For example, you might add a "Getting Started" page that covers the following topics:
+1. The wiki home page for your project can be created simply by clicking on the "Wiki" link on the right side of your project page. The "Home" page should provide a brief overview of the project and why it is useful. You can also add additional pages with more details about specific aspects of the project. For example, you might add a "Getting Started" page that covers or provides links to the following topics:
  * Maven Dependencies
  * Java Docs
  * Code Examples
@@ -243,4 +243,4 @@ A good open source project is easy to understand. The key to its simplicity is h
  * Release Notes
  * Contributing to the Project
 
-1. It is also easy to create a custom side bar that is displayed on the right side of each wiki page by clicking on the "Add a custom side-bar" link. Click [here](https://github.com/craterdog/java-collection-framework/wiki/getting-started) for an example project.
+1. It is also easy to create a custom _navigation_ side bar that is displayed on the right side of each wiki page by clicking on the "Add a custom side-bar" link. Click [here](https://github.com/craterdog/java-collection-framework/wiki/getting-started) for an example project.
