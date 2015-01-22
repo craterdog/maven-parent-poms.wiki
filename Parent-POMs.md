@@ -16,6 +16,21 @@ To use it to create a new parent `pom.xml` file, simply include the following bl
         <version>x.y</version>
     </parent>
 ```
+
+### Java Aggregator
+The *java-aggregator* project provides a parent `pom.xml` file that can be inherited by Java multi-module projects that have an aggregator `pom.xml` file. This parent `pom.xml` file defines dependencies on the following projects:
+ * Plugins
+   * `maven-javadoc-plugin` (with aggregate set to true)
+
+To use it as the parent POM for this type of project, simply include the following block in the `pom.xml` file for your Java aggregator project:
+```xml
+    <parent>
+        <groupId>com.craterdog.maven-parent-poms</groupId>
+        <artifactId>java-aggregator</artifactId>
+        <version>x.y</version>
+    </parent>
+```
+
 ### Java API
 The *java-api* project provides a parent `pom.xml` file that can be inherited by Java projects that define only interfaces and entities that contain no testable methods. This parent `pom.xml` file defines dependencies on the following projects:
  * Spring Framework
@@ -45,6 +60,7 @@ To use it as the parent POM for this type of project, simply include the followi
         <version>x.y</version>
     </parent>
 ```
+
 ### Java POJO
 The *java-pojo* project provides a parent `pom.xml` file that can be inherited by Java projects that define only "plain old Java objects" or POJOs.  These projects typically contain Java classes that will be used as beans within a Spring application. This parent `pom.xml` inherits the dependencies defined above for the java-api `pom.xml` file and also defines dependencies on the following additional projects:
  * Spring Framework
