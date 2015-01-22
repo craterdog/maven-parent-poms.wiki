@@ -11,6 +11,7 @@
 
  * [Parent POMs](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms)
    * [Root](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms#root)
+   * [Java Aggregator](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms#java-aggregator)
    * [Java API](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms#java-api)
    * [Java POJO](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms#java-pojo)
    * [Java Web Service](https://github.com/craterdog/maven-parent-poms/wiki/parent-poms#java-web-service)
