@@ -8,7 +8,7 @@
 The following summarizes the changes in this release:
  * A new `java-aggregator` parent POM submodule was added. This parent `pom.xml` file should be used as the parent for the aggregator `pom.xml` file for all Java multi-module maven projects. 
  * The _QOS SLF4J_ binding was removed from the `java-api` parent POM since the application should decide which binding to use.
- * The dependencies in all `pom.xml` files were updated to the latest versions.-
+ * The dependencies in all `pom.xml` files were updated to the latest versions.
  * Added the following `compilerArgs` to the `java-pojo/pom.xml` file to turn off unreliable annotation warnings:
    * `-Xlint:-processing`
    * `-proc:none`
