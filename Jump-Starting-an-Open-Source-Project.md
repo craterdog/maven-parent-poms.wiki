@@ -67,49 +67,55 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 1. You will also need to configure some things in your local `~/.m2/settings.xml` file:
 
     ```xml
-<settings
-        xmlns="http://maven.apache.org/SETTINGS/1.1.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+    <settings
+            xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
 
-    <servers>
-        <server>
-            <id>ossrh</id>
-            <username>myJIRAaccount</username>
-            <password>aLongStringOfPreferablyRandomCharacters</password>
-        </server>
-    </servers>
+        <servers>
+            <server>
+                <id>ossrh</id>
+                <username>myJIRAaccount</username>
+                <password>aLongStringOfPreferablyRandomCharacters</password>
+            </server>
+        </servers>
 
-    <profiles>
-        <profile>
-            <id>ossrh</id>
-            <properties>
-                <gpg.executable>gpg2</gpg.executable>
-                <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
-                <repository-id>ossrh</repository-id>
-                <repository-snapshot-url>
-                    https://oss.sonatype.org/content/repositories/snapshots
-                </repository-snapshot-url>
-                <repository-release-url>
-                    https://oss.sonatype.org/service/local/staging/deploy/maven2
-                </repository-release-url>
-            </properties>
-        </profile>
-        <profile>
-            <id>removeEncoding</id>
-            <properties>
-                <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-                <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-            </properties>
-        </profile>
-    </profiles>
+        <profiles>
+            <profile>
+                <!-- add "-P release" to the command line to activate this profile-->
+                <id>release</id>
+                <properties>
+                    <gpg.executable>gpg2</gpg.executable>
+                    <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
+                </properties>
+            </profile>
+            <profile>
+                <id>ossrh</id>
+                <properties>
+                    <repository-id>ossrh</repository-id>
+                    <repository-snapshot-url>
+                        https://oss.sonatype.org/content/repositories/snapshots
+                    </repository-snapshot-url>
+                    <repository-release-url>
+                        https://oss.sonatype.org/service/local/staging/deploy/maven2
+                    </repository-release-url>
+                </properties>
+            </profile>
+            <profile>
+                <id>removeEncoding</id>
+                <properties>
+                    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+                    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+                </properties>
+            </profile>
+        </profiles>
 
-    <activeProfiles>
-        <activeProfile>ossrh</activeProfile>
-        <activeProfile>removeEncoding</activeProfile>
-    </activeProfiles>
+        <activeProfiles>
+            <activeProfile>ossrh</activeProfile>
+            <activeProfile>removeEncoding</activeProfile>
+        </activeProfiles>
 
-</settings>
+    </settings>
     ```
 
 ### Generating a New Release
