@@ -82,8 +82,8 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 
         <profiles>
             <profile>
-                <!-- add "-P release" to the command line to activate this profile-->
-                <id>release</id>
+                <!-- add "-P nexus" to the command line to activate this profile-->
+                <id>nexus</id>
                 <properties>
                     <gpg.executable>gpg2</gpg.executable>
                     <gpg.passphrase>anotherLongStringOfPreferablyRandomCharacters</gpg.passphrase>
@@ -93,6 +93,9 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
                 <id>ossrh</id>
                 <properties>
                     <repository-id>ossrh</repository-id>
+                    <repository-url>
+                        https://oss.sonatype.org/
+                    </repository-url>
                     <repository-snapshot-url>
                         https://oss.sonatype.org/content/repositories/snapshots
                     </repository-snapshot-url>
@@ -101,18 +104,10 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
                     </repository-release-url>
                 </properties>
             </profile>
-            <profile>
-                <id>removeEncoding</id>
-                <properties>
-                    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-                    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-                </properties>
-            </profile>
         </profiles>
 
         <activeProfiles>
             <activeProfile>ossrh</activeProfile>
-            <activeProfile>removeEncoding</activeProfile>
         </activeProfiles>
 
     </settings>
