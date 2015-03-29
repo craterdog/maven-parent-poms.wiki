@@ -1,3 +1,15 @@
+### Release 3.11 (March 2015)
+
+#### Quick Links
+ * [Artifacts](http://search.maven.org/#artifactdetails%7Ccom.craterdog%7Cmaven-parent-poms%7C3.11%7Cpom)
+ * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22March+2015%22)
+
+#### Summary of Changes
+The following summarizes the changes in this release:
+ * Added missing dependencies in java-web-service and java-pojo pom.xml files.
+ * Removed a hard dependency on the sonatype repository.
+ * Added lots of comments to the parent pom.xml files.
+
 ### Release 3.9 (January 2015)
 
 #### Quick Links
