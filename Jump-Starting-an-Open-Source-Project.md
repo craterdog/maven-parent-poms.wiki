@@ -141,11 +141,11 @@ Once your open source project has been tested you are ready to release a new ver
 
     ```
 $ cd ${MyProjectName}
-$ mvn -B release:prepare -P release
-$ mvn release:perform -P release
+$ mvn -B release:prepare -P nexus
+$ mvn release:perform -P nexus
     ```
 
-    The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _release_ profile defined in the [`java-api/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/java-api/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
+    The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _nexus_ profile defined in the [`java-api/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/java-api/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
 1. Assuming the release was accepted by the central repository, the new released artifacts should be searchable at the following site after about 10 minutes: http://search.maven.org/
 
 ### Publishing the JavaDocs
