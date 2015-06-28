@@ -15,8 +15,8 @@ The following example shows a simple `pom.xml` file for a multi-module Java proj
 
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
-        <artifactId>root</artifactId>
-        <version>3.7</version>
+        <artifactId>java-aggregator</artifactId>
+        <version>3.12</version>
     </parent>
 
     <groupId>com.xyzcorp.my-cool-web-service</groupId>
@@ -67,7 +67,7 @@ The following example shows a simple `pom.xml` file for a Java API project that 
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>java-api</artifactId>
-        <version>3.7</version>
+        <version>3.12</version>
         <relativePath />
     </parent>
 
@@ -110,8 +110,8 @@ The following example shows a simple `pom.xml` file for a Java service implement
 
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
-        <artifactId>java-pojo</artifactId>
-        <version>3.7</version>
+        <artifactId>java-component</artifactId>
+        <version>3.12</version>
         <relativePath />
     </parent>
 
@@ -178,7 +178,7 @@ The final example shows a simple `pom.xml` file for the web service resources pr
     <parent>
         <groupId>com.craterdog.maven-parent-poms</groupId>
         <artifactId>java-web-service</artifactId>
-        <version>3.7</version>
+        <version>3.12</version>
         <relativePath />
     </parent>
 
