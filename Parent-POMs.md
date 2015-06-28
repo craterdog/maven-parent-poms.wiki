@@ -33,24 +33,13 @@ To use it as the parent POM for this type of project, simply include the followi
 
 ### Java API
 The *java-api* project provides a parent `pom.xml` file that can be inherited by Java projects that define only interfaces and entities that contain no testable methods. This parent `pom.xml` file defines dependencies on the following projects:
- * Spring Framework
-   * `spring-core` (`commons-logging` excluded)
-   * `spring-expression`
-   * `spring-beans`
-   * `spring-aop`
-   * `spring-context`
- * Logging
-   * `slf4j-api`
-   * `slf4j-simple`
-   * `slf4j-ext`
-   * `jcl-over-slf4j`
-   * `logback-classic`
-   * `logback-core`
  * Miscellaneous
    * `joda-time`
    * `oval`
  * Plugins
    * `maven-compiler-plugin` (java 1.8, show deprecation, Xlint args)
+   * `maven-source-plugin` (attaches the sources)
+   * `maven-javadoc-plugin` (includes links to the Java aPI)
 
 To use it as the parent POM for this type of project, simply include the following block in the `pom.xml` file for your Java API project:
 ```xml
@@ -62,21 +51,20 @@ To use it as the parent POM for this type of project, simply include the followi
 ```
 
 ### Java POJO
-The *java-pojo* project provides a parent `pom.xml` file that can be inherited by Java projects that define only "plain old Java objects" or POJOs.  These projects typically contain Java classes that will be used as beans within a Spring application. This parent `pom.xml` inherits the dependencies defined above for the java-api `pom.xml` file and also defines dependencies on the following additional projects:
- * Spring Framework
-   * `spring-context-support`
+The *java-pojo* project provides a parent `pom.xml` file that can be inherited by Java projects that define only "plain old Java objects" or POJOs.  These projects typically contain simple Java classes that don't depend on any external frameworks. This parent `pom.xml` inherits the dependencies defined above for the java-api `pom.xml` file and also defines dependencies on the following additional projects:
  * Apache Commons
-   * `commons-lang`
-   * `commons-codec`
+   * `commons-lang3`
    * `commons-io`
- * AOP
-   * `cglib`
-   * `aspectjtools`
-   * `aspectjweaver`
+   * `commons-codec`
+ * Logging
+   * `slf4j-api`
+   * `slf4j-simple`
+   * `slf4j-ext`
+   * `jcl-over-slf4j`
  * Unit Testing
    * `junit`
    * `easymock`
-   * `spring-test`
+   * `mockito-all`
 
 To use it as the parent POM for this type of project, simply include the following block in the `pom.xml` file for your Java POJO project:
 ```xml
@@ -88,8 +76,36 @@ To use it as the parent POM for this type of project, simply include the followi
 ```
 Note, the `pom.xml` file for the *java-pojo* project actually inherits from the `pom.xml` file for the *java-api* project and shares all of its definitions and dependencies.
 
+### Java Component
+The *java-component* project provides a parent `pom.xml` file that can be inherited by Java projects that utilize the Java Spring Framework.  These projects typically contain Java classes that will be used as beans within a Spring application. This parent `pom.xml` inherits the dependencies defined above for the java-pojo `pom.xml` file and also defines dependencies on the following additional projects:
+ * Spring Framework
+   * `spring-core` (`commons-logging` excluded)
+   * `spring-expression`
+   * `spring-beans`
+   * `spring-aop`
+   * `spring-context`
+   * `spring-context-support`
+   * `spring-test`
+ * AOP
+   * `cglib`
+   * `aspectjtools`
+   * `aspectjweaver`
+ * JSON
+   * `jackson-databind`
+   * `jackson-datatype-joda`
+
+To use it as the parent POM for this type of project, simply include the following block in the `pom.xml` file for your Java POJO project:
+```xml
+    <parent>
+        <groupId>com.craterdog.maven-parent-poms</groupId>
+        <artifactId>java-component</artifactId>
+        <version>x.y</version>
+    </parent>
+```
+Note, the `pom.xml` file for the *java-component* project actually inherits from the `pom.xml` file for the *java-pojo* project and shares all of its definitions and dependencies.
+
 ### Java Web Service
-The *java-web-service* project provides a parent `pom.xml` file that can be inherited by Java projects that define only RESTful web service resources. This parent `pom.xml` inherits the dependencies defined above for the java-api and java-pojo `pom.xml` files and also defines dependencies on the following additional projects:
+The *java-web-service* project provides a parent `pom.xml` file that can be inherited by Java projects that define only RESTful web service resources. This parent `pom.xml` inherits the dependencies defined above for the java-api and java-component `pom.xml` files and also defines dependencies on the following additional projects:
  * Spring Framework
    * `spring-web`
  * Apache CXF
@@ -108,4 +124,4 @@ To use it as the parent POM for this type of project, simply include the followi
         <version>x.y</version>
     </parent>
 ```
-Similarly, the `pom.xml` file for the *java-web-service* project actually inherits from the `pom.xml` file for the *java-pojo* project and shares all of its definitions and dependencies.
+Similarly, the `pom.xml` file for the *java-web-service* project actually inherits from the `pom.xml` file for the *java-component* project and shares all of its definitions and dependencies.
