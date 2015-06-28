@@ -1,3 +1,13 @@
+### Release 3.12 (June 2015)
+
+#### Quick Links
+ * [Artifacts](http://search.maven.org/#artifactdetails%7Ccom.craterdog%7Cmaven-parent-poms%7C3.12%7Cpom)
+ * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22June+2015%22)
+
+#### Summary of Changes
+The following summarizes the changes in this release:
+ * Split java-pojo module into a separate java-component module.  The java-pojo module just covers simple POJOs and the new java-component module adds in spring framework dependencies.
+
 ### Release 3.11 (March 2015)
 
 #### Quick Links
@@ -6,7 +16,7 @@
 
 #### Summary of Changes
 The following summarizes the changes in this release:
- * Added missing dependencies in java-web-service and java-pojo pom.xml files.
+ * Added missing dependencies in java-web-service and java-pojo `pom.xml` files.
  * Removed a hard dependency on the sonatype repository.
  * Added lots of comments to the parent pom.xml files.
 
