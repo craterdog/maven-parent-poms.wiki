@@ -24,6 +24,7 @@ The following summarizes the changes in this release:
  * Added the following `compilerArgs` to the `java-pojo/pom.xml` file to turn off unreliable annotation warnings:
    * `-Xlint:-processing`
    * `-proc:none`
+ * Added a `<detectJavaApiLink>true</detectJavaApiLink>` property to the maven-javadoc-plugin declaration in the java-api `pom.xml` file.
 
 ### Release 3.7 (November 2014)
 
