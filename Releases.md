@@ -1,3 +1,16 @@
+### Release 3.17 (November 2015)
+
+#### Quick Links
+ * [Artifacts](http://search.maven.org/#artifactdetails%7Ccom.craterdog%7Cmaven-parent-poms%7C3.17%7Cpom)
+
+#### Summary of Changes
+The following summarizes the changes in this release:
+ * Updated the parent POMs to depend on the latest versions of everything and added the `failsafe` plugin to the build configuration for `java-pojo` so that it supports integration tests.
+ * Added a 'verify' profile that contains all plugins that should be used prior to releasing a project.
+ * Configured the `findbugs-maven-plugin` for reporting.
+ * Separated out jacoco limit values as properties.
+ * Moved some plugins from the 'nexus' profile to the 'verify' profile.  Both should now be used when doing a nexus release.
+
 ### Release 3.12 (June 2015)
 
 #### Quick Links
