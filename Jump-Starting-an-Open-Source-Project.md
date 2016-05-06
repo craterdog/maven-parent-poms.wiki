@@ -21,7 +21,7 @@ Before you can do anything else you will need a _GitHub_ account. You can create
 1. Go to https://github.com.
 1. Choose a username and password, and enter your email address, then click on the "Sign up for GitHub" button.
 1. Select the type of plan you want (free, if you don't need private repositories) and click "Finish sign up".
-1. You will need to upload your public ssh key to _GitHub_ so that it can be used to authenticate any git requests you make from your local system. This can be done by clicking on the "gear" shaped menu button in the upper right part of your home page and then clicking on "SSH keys" under the "Personal settings" box. For more details on ssh keys see this guide https://help.github.com/articles/generating-ssh-keys.
+1. You will need to upload your public ssh key to _GitHub_ so that it can be used to authenticate any git requests you make from your local system. This can be done by clicking on the "gear" shaped menu button in the upper right part of your home page and then clicking on "SSH keys" under the "Personal settings" box. For more details on ssh keys see this guide https://help.github.com/articles/generating-an-ssh-key.
 
 There are some additional things you can do if you want better security. They are documented at the bottom of this article https://help.github.com/articles/signing-up-for-a-new-github-account.
 
@@ -47,7 +47,7 @@ $ cd ${MyProjectName}
     ```
 
 1. Copy your existing project code into the new local repository directory.
-1. Add a README.md file to the root directory for your new project using the [GitHub Mark Down Language](https://help.github.com/articles/github-flavored-markdown/).
+1. Add a README.md file to the root directory for your new project using the [GitHub Mark Down Language](https://help.github.com/categories/writing-on-github).
 1. Commit the changes to the repository and push them out to _GitHub_:
 
     ```
