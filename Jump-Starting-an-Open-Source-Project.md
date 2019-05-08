@@ -42,8 +42,8 @@ Once you have figured out what projects you want to publish, the following steps
 1. Clone the empty repository to your local file system:
 
     ```
-$ clone https://github.com/${MyUserName}/${MyProjectName}.git
-$ cd ${MyProjectName}
+    $ clone https://github.com/${MyUserName}/${MyProjectName}.git
+    $ cd ${MyProjectName}
     ```
 
 1. Copy your existing project code into the new local repository directory.
@@ -51,9 +51,9 @@ $ cd ${MyProjectName}
 1. Commit the changes to the repository and push them out to _GitHub_:
 
     ```
-$ git add .  # add the README.md and all new project files to commit list
-$ git commit -m "Initial version of the project."
-$ git push origin master
+    $ git add .  # add the README.md and all new project files to commit list
+    $ git commit -m "Initial version of the project."
+    $ git push origin master
     ```
 
 ### Creating a SonaType Account
@@ -119,30 +119,30 @@ Once your open source project has been tested you are ready to release a new ver
 1. First, verify that all your javadoc comments are complete and correct. If the javadocs for the project to be released will reference the javadocs of another related project that you or someone else maintains, you can configure your `pom.xml` file to know how to reference those external projects as in the following example `pom.xml` snippet:
 
     ```xml
-<build>
-    <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-javadoc-plugin</artifactId>
-            <version>${maven-javadoc-plugin-version}</version>
-            <configuration>
-                <links>
-                    <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
-                    <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
-                </links>
-            </configuration>
-        </plugin>
-    </plugins>
-</build>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${maven-javadoc-plugin-version}</version>
+                <configuration>
+                    <links>
+                        <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
+                        <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
+                    </links>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
     ```
 
 1. Make sure everything in the project is checked into your _GitHub_ repository and that your `pom.xml` files do not contain any `SNAPSHOT` dependencies on projects outside of your project.
 1. Perform the actual release by executing the following commands:
 
     ```
-$ cd ${MyProjectName}
-$ mvn -B release:prepare -P nexus
-$ mvn release:perform -P nexus
+    $ cd ${MyProjectName}
+    $ mvn -B release:prepare -P nexus
+    $ mvn release:perform -P nexus
     ```
 
     The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _nexus_ profile defined in the [`java-api/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/java-api/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
@@ -154,72 +154,72 @@ Among the released artifacts for a Java project is a `jar` file containing the j
 1. Branch the git repository for your project:
 
     ```
-$ mkdir javadoc
-$ cd javadoc
-$ git clone git@github.com:craterdog/${repository}.git
-$ cd ${repository}
-$ git checkout --orphan gh-pages  # create an orphaned branch
-$ git rm -rf .  # remove everything in the project
-$ touch .nojekyll  # turn off jekyll to allow symbolic links
-$ git add .nojekyll
-$ git commit -m "Created initial version."
-$ git push origin gh-pages
+    $ mkdir javadoc
+    $ cd javadoc
+    $ git clone git@github.com:craterdog/${repository}.git
+    $ cd ${repository}
+    $ git checkout --orphan gh-pages  # create an orphaned branch
+    $ git rm -rf .  # remove everything in the project
+    $ touch .nojekyll  # turn off jekyll to allow symbolic links
+    $ git add .nojekyll
+    $ git commit -m "Created initial version."
+    $ git push origin gh-pages
     ```
 
     This step only needs to be done once per git repository. The same branch can then be used there after.
 1. Create a directory for the new version of the javadocs:
 
     ```
-$ mkdir ${version}
-$ cd ${version}
+    $ mkdir ${version}
+    $ cd ${version}
     ```
 
 1. Download and extract the latest version of the javadocs for this project:
 
     ```
-$ curl -o ${jarfile} https://repo1.maven.org/maven2/com/craterdog/${repository}/${aggregator}/${version}/${jarfile}
-$ jar xvf ${jarfile}
-$ rm -rf META* ${jarfile}
-$ cd ..
+    $ curl -o ${jarfile} https://repo1.maven.org/maven2/com/craterdog/${repository}/${aggregator}/${version}/${jarfile}
+    $ jar xvf ${jarfile}
+    $ rm -rf META* ${jarfile}
+    $ cd ..
     ```
 
 1. Create a link to the latest version and commit the changes:
 
     ```
-$ ln -s ./${version} latest
-$ git add ${version} latest
-$ git commit -m "Added ${repository} version ${version} of the javadocs."
-$ git push origin gh-pages
+    $ ln -s ./${version} latest
+    $ git add ${version} latest
+    $ git commit -m "Added ${repository} version ${version} of the javadocs."
+    $ git push origin gh-pages
     ```
 
 1. The new directory structure will look something like this example:
 
     ```
-java-core-interfaces/
-├── 3.1
-│   ├── allclasses-frame.html
-│   ├── allclasses-noframe.html
-│   ├── constant-values.html
-│   ├── craterdog
-│   │   └── core
-│   │       ├── Composite.html
-│   │       ├── Sequential.html
-│   │       ├── class-use
-│   │       │   ├── Composite.html
-│   │       │   └── Sequential.html
-│   │       ├── package-frame.html
-│   │       ├── package-summary.html
-│   │       ├── package-tree.html
-│   │       └── package-use.html
-│   ├── deprecated-list.html
-│   ├── help-doc.html
-│   ├── index-all.html
-│   ├── index.html
-│   ├── overview-tree.html
-│   ├── package-list
-│   ├── script.js
-│   └── stylesheet.css
-└── latest -> ./3.1
+    java-core-interfaces/
+    ├── 3.1
+    │   ├── allclasses-frame.html
+    │   ├── allclasses-noframe.html
+    │   ├── constant-values.html
+    │   ├── craterdog
+    │   │   └── core
+    │   │       ├── Composite.html
+    │   │       ├── Sequential.html
+    │   │       ├── class-use
+    │   │       │   ├── Composite.html
+    │   │       │   └── Sequential.html
+    │   │       ├── package-frame.html
+    │   │       ├── package-summary.html
+    │   │       ├── package-tree.html
+    │   │       └── package-use.html
+    │   ├── deprecated-list.html
+    │   ├── help-doc.html
+    │   ├── index-all.html
+    │   ├── index.html
+    │   ├── overview-tree.html
+    │   ├── package-list
+    │   ├── script.js
+    │   └── stylesheet.css
+    └── latest -> ./3.1
     ```
     Notice that the latest link can be made to point to each new release while keeping earlier releases in tact.
 
