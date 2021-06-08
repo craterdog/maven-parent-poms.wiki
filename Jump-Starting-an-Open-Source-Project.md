@@ -67,9 +67,9 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 1. You will need to configure security settings in your local `~/.m2/settings-security.xml` file (click [here](https://maven.apache.org/guides/mini/guide-encryption.html) for details):
 
     ```xml
-<settingsSecurity>
-    <master>{the bracketed base64 encoded result of "mvn --encrypt-master-password"}</master>
-</settingsSecurity>
+    <settingsSecurity>
+        <master>{the bracketed base64 encoded result of "mvn --encrypt-master-password"}</master>
+    </settingsSecurity>
     ```
 
 1. You will also need to configure some things in your local `~/.m2/settings.xml` file:
