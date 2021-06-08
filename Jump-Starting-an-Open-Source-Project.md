@@ -10,10 +10,10 @@
  * [Tying it All Together](#tying-it-all-together)
 
 ### Background
-Creating a new maven based open source project is not difficult, but there are some technical aspects that you must get correct or the [Maven Central Repository](http://maven.org) will reject the artifacts being published. This tutorial covers most of the steps needed to "jump start" your own open source maven project. Note, that this tutorial only focusses on the technical challenges of creating an open source project. A lot of its success depends on how well you "market" your project. For some excellent guidelines on that aspect see http://www.barryclark.co/starting-an-open-source-project/.
+Creating a new maven based open source project is not difficult, but there are some technical aspects that you must get correct or the [Maven Central Repository](https://maven.org) will reject the artifacts being published. This tutorial covers most of the steps needed to "jump start" your own open source maven project. Note, that this tutorial only focusses on the technical challenges of creating an open source project. A lot of its success depends on how well you "market" your project. For some excellent guidelines on that aspect see https://www.barryclark.co/starting-an-open-source-project/.
 
 ### Some Things to Think About Up Front
-Each open source project should be fairly simple and self-contained. It should not contain a bunch of unrelated code that just got thrown together out of convenience. Think about which parts of your project may be useful to other projects and package them into separate open source projects. That way, other projects can simple include a maven dependency on the artifact(s) from your projects to take advantage of them. Each open source project will have its own git repository and license agreement. Make sure you know which [open source license agreement](http://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses) you want to use before you move on to the next step.
+Each open source project should be fairly simple and self-contained. It should not contain a bunch of unrelated code that just got thrown together out of convenience. Think about which parts of your project may be useful to other projects and package them into separate open source projects. That way, other projects can simple include a maven dependency on the artifact(s) from your projects to take advantage of them. Each open source project will have its own git repository and license agreement. Make sure you know which [open source license agreement](https://en.wikipedia.org/wiki/Comparison_of_free_and_open-source_software_licenses) you want to use before you move on to the next step.
 
 ### Creating a Personal GitHub Account
 Before you can do anything else you will need a _GitHub_ account. You can create one for free and host multiple _public_ git repositories using that account. For a small fee you can also use it to host private git repositories for projects that are not yet ready for primetime. The following steps walk you through creating your account:
@@ -57,20 +57,20 @@ Once you have figured out what projects you want to publish, the following steps
     ```
 
 ### Creating a SonaType Account
-To be able to publish your open source Java artifacts in the [Maven Central Repository](http://maven.org) you must first create a new account with [SonaType](http://central.sonatype.org), the organization that manages the repository. The detailed instructions on how to do this are listed [here](http://central.sonatype.org/pages/ossrh-guide.html), but the following high level steps are involved:
+To be able to publish your open source Java artifacts in the [Maven Central Repository](https://maven.org) you must first create a new account with [SonaType](https://central.sonatype.org), the organization that manages the repository. The detailed instructions on how to do this are listed [here](https://central.sonatype.org/pages/ossrh-guide.html), but the following high level steps are involved:
 
 1. Request a new JIRA account by clicking on this link and filling in your information: https://issues.sonatype.org/secure/Signup!default.jspa
 1. Create a ticket requesting a new project by clicking on the following link and entering your project information (note, you generally only need one SonaType project for your company, for example, "com.craterdog": https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134
 1. It will take a day or two to validate and setup your new project so be patient and wait for the confirmation email before attempting to use it.
-1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](http://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
-1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate and configure a new public/private key pair click [here](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
+1. While waiting for the project to be setup, you should make sure your open source maven `pom.xml` files conform to the [requirements](https://central.sonatype.org/pages/requirements.html) published by SonaType. If they do not, all attempts to publish artifacts to your central repository will fail. The parent POMs provided by [this](https://github.com/craterdog/maven-parent-poms) project fulfill those requirements so start with them.
+1. One of the requirements from above is to sign all your artifacts before publishing them to the central repository. To generate and configure a new public/private key pair click [here](https://central.sonatype.org/pages/working-with-pgp-signatures.html).
 1. You will also need to configure some things in your local `~/.m2/settings.xml` file:
 
     ```xml
     <settings
-            xmlns="http://maven.apache.org/SETTINGS/1.1.0"
-            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-            xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+            xmlns="https://maven.apache.org/SETTINGS/1.1.0"
+            xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="https://maven.apache.org/SETTINGS/1.1.0 https://maven.apache.org/xsd/settings-1.1.0.xsd">
 
         <servers>
             <server>
@@ -114,7 +114,7 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
     ```
 
 ### Generating a New Release
-Once your open source project has been tested you are ready to release a new version of its artifacts to the [Maven Central Repository](http://search.maven.org). The following steps describe how to perform a release:
+Once your open source project has been tested you are ready to release a new version of its artifacts to the [Maven Central Repository](https://search.maven.org). The following steps describe how to perform a release:
 
 1. First, verify that all your javadoc comments are complete and correct. If the javadocs for the project to be released will reference the javadocs of another related project that you or someone else maintains, you can configure your `pom.xml` file to know how to reference those external projects as in the following example `pom.xml` snippet:
 
@@ -127,8 +127,8 @@ Once your open source project has been tested you are ready to release a new ver
                 <version>${maven-javadoc-plugin-version}</version>
                 <configuration>
                     <links>
-                        <link>http://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
-                        <link>http://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
+                        <link>https://craterdog.github.io/java-general-utilities/${java-general-utilities-version}/package-list</link>
+                        <link>https://craterdog.github.io/java-core-interfaces/${java-core-interfaces-version}/package-list</link>
                     </links>
                 </configuration>
             </plugin>
@@ -146,7 +146,7 @@ Once your open source project has been tested you are ready to release a new ver
     ```
 
     The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _nexus_ profile defined in the [`root/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/root/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
-1. Assuming the release was accepted by the central repository, the new released artifacts should be searchable at the following site after about 10 minutes: http://search.maven.org/
+1. Assuming the release was accepted by the central repository, the new released artifacts should be searchable at the following site after about 10 minutes: https://search.maven.org/
 
 ### Publishing the JavaDocs
 Among the released artifacts for a Java project is a `jar` file containing the javadocs for the project. But it would be even more useful if we could publish those javadocs to the _GitHub_ site that hosts the source for the project. We can use [_GitHub Pages_](https://help.github.com/categories/github-pages-basics) to do this. The following steps show how:
@@ -223,9 +223,9 @@ Among the released artifacts for a Java project is a `jar` file containing the j
     ```
     Notice that the latest link can be made to point to each new release while keeping earlier releases in tact.
 
-1. Now, the javadocs for the latest release are available at your _GitHub_ site: http://${project}.github.io/${repository}/latest/index.html
+1. Now, the javadocs for the latest release are available at your _GitHub_ site: https://${project}.github.io/${repository}/latest/index.html
 
-    For example, http://craterdog.github.io/java-collection-framework/latest/index.html
+    For example, https://craterdog.github.io/java-collection-framework/latest/index.html
 
 ### Tying It All Together
 A good open source project is easy to understand. The key to its simplicity is how the documentation is organized. Each _GitHub_ project comes with its own wiki. The following tips can be used to tie together the whole project:

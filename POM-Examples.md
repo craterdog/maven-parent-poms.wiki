@@ -2,15 +2,15 @@
 The following example shows a simple `pom.xml` file for a multi-module Java project that aggregates the sub-modules so that they can be built and released as a unit. It inherits all of its dependencies and declarations from the _Crater Dog Technologies_™ `root` parent POM file:
 ```xml
 <project
-        xmlns="http://maven.apache.org/POM/4.0.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        xmlns="https://maven.apache.org/POM/4.0.0"
+        xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
     <organization>
         <name>XYZ Corp</name>
-        <url>http://xyzcorp.com</url>
+        <url>https://xyzcorp.com</url>
     </organization>
 
     <parent>
@@ -53,15 +53,15 @@ Notice that the only thing this file does is define the aggregated sub-modules. 
 The following example shows a simple `pom.xml` file for a Java API project that inherits all of its dependencies from the _Crater Dog Technologies_™ `java-api` parent POM file:
 ```xml
 <project
-        xmlns="http://maven.apache.org/POM/4.0.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        xmlns="https://maven.apache.org/POM/4.0.0"
+        xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
     <organization>
         <name>XYZ Corp</name>
-        <url>http://xyzcorp.com</url>
+        <url>https://xyzcorp.com</url>
     </organization>
 
     <parent>
@@ -99,13 +99,13 @@ Notice how simple this file is since it inherits all of its dependencies from th
 The following example shows a simple `pom.xml` file for a Java service implementation project that inherits dependencies from the _Crater Dog Technologies_™ `java-pojo` parent POM file and adds in some of its own dependencies:
 ```xml
 <project
-        xmlns="http://maven.apache.org/POM/4.0.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        xmlns="https://maven.apache.org/POM/4.0.0"
+        xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <organization>
         <name>XYZ Corp</name>
-        <url>http://xyzcorp.com</url>
+        <url>https://xyzcorp.com</url>
     </organization>
 
     <parent>
@@ -166,13 +166,13 @@ Notice that this file only adds in the dependencies that are needed by this sub-
 The final example shows a simple `pom.xml` file for the web service resources project that is used to expose the service defined above to the web as resources. It inherits dependencies from the _Crater Dog Technologies_™ `java-web-service` parent POM file and adds in some of its own dependencies:
 ```xml
 <project
-        xmlns="http://maven.apache.org/POM/4.0.0"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        xmlns="https://maven.apache.org/POM/4.0.0"
+        xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <organization>
         <name>XYZ Corp</name>
-        <url>http://xyzcorp.com</url>
+        <url>https://xyzcorp.com</url>
     </organization>
 
     <parent>

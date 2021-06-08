@@ -40,7 +40,7 @@ The `<relativePath/>` attribute is only required in the parent pom declarations 
 
 ### Writing Some Code
 When you are ready to start writing code that depends on the _Crater Dog Technologies_™ Maven Parent POMs here are some additional resources that can help:
- * [Apache Maven - Introduction to the POM](http://maven.apache.org/guides/introduction/introduction-to-the-pom.html)
+ * [Apache Maven - Introduction to the POM](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html)
  * [POM Examples](https://github.com/craterdog/maven-parent-poms/wiki/pom-examples)
  * [FAQs](https://github.com/craterdog/maven-parent-poms/wiki/frequently-asked-questions)
 
