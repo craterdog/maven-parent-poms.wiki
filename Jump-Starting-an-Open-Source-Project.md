@@ -90,13 +90,6 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
 
         <profiles>
             <profile>
-                <!-- add "-P nexus" to the command line to activate this profile-->
-                <id>nexus</id>
-                <properties>
-                    <gpg.executable>gpg</gpg.executable>
-                </properties>
-            </profile>
-            <profile>
                 <id>ossrh</id>
                 <properties>
                     <repository-id>ossrh</repository-id>
