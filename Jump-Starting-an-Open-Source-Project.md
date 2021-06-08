@@ -148,7 +148,7 @@ Once your open source project has been tested you are ready to release a new ver
 
     ```
     $ cd ${MyProjectName}
-    $ mvn -B release:prepare -P nexus
+    $ mvn -B release:prepare -P nexus  # you will be prompted for the gpg master password so be ready to paste it in...
     $ mvn release:perform -P nexus
     ```
 
