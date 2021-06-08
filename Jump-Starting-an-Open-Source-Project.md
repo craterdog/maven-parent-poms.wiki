@@ -94,13 +94,13 @@ To be able to publish your open source Java artifacts in the [Maven Central Repo
                 <properties>
                     <repository-id>ossrh</repository-id>
                     <repository-url>
-                        https://oss.sonatype.org/
+                        https://oss.sonatype.org
                     </repository-url>
                     <repository-snapshot-url>
-                        https://oss.sonatype.org/content/repositories/snapshots
+                        ${repository-url}/content/repositories/snapshots
                     </repository-snapshot-url>
                     <repository-release-url>
-                        https://oss.sonatype.org/service/local/staging/deploy/maven2
+                        ${repository-url}/service/local/staging/deploy/maven2
                     </repository-release-url>
                 </properties>
             </profile>
