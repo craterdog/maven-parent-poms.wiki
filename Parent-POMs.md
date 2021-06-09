@@ -37,9 +37,9 @@ The *java-api* project provides a parent `pom.xml` file that can be inherited by
    * `joda-time`
    * `oval`
  * Plugins
-   * `maven-compiler-plugin` (java 1.8, show deprecation, Xlint args)
+   * `maven-compiler-plugin` (java 16, show deprecation, Xlint args)
    * `maven-source-plugin` (attaches the sources)
-   * `maven-javadoc-plugin` (includes links to the Java aPI)
+   * `maven-javadoc-plugin` (includes links to the Java API)
 
 To use it as the parent POM for this type of project, simply include the following block in the `pom.xml` file for your Java API project:
 ```xml
