@@ -1,3 +1,12 @@
+### Release 3.20 (June 2021)
+
+#### Quick Links
+ * [Artifacts](https://search.maven.org/search?q=com.craterdog.maven-parent-poms)
+
+#### Summary of Changes
+The following summarizes the changes in this release:
+ * Updated the parent POMs to depend on the latest (stable) versions of everything.
+
 ### Release 3.17 (November 2015)
 
 #### Quick Links
