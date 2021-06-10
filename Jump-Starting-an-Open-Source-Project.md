@@ -141,8 +141,8 @@ Once your open source project has been tested you are ready to release a new ver
 
     ```
     $ cd ${MyProjectName}
-    $ mvn -B release:prepare -P nexus  # you will be prompted for the gpg master password...
-    $ mvn release:perform -P nexus
+    $ mvn -B release:prepare -P verify,nexus  # you will be prompted for the gpg master password...
+    $ mvn release:perform -P verify,nexus
     ```
 
     The `-B` option tells maven to use the default values for the release version numbers rather than prompting for them. If you want to do a major release, you should omit that option. The `-P` option specifies that the _nexus_ profile defined in the [`root/pom.xml`](https://github.com/craterdog/maven-parent-poms/blob/master/root/pom.xml) file should be used which does additional things like generating the javadocs and signing the resulting artifacts.
