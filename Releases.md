@@ -1,7 +1,7 @@
 ### Release 3.20 (June 2021)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.20)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
 
 #### Summary of Changes
 The following summarizes the changes in this release:
@@ -10,7 +10,7 @@ The following summarizes the changes in this release:
 ### Release 3.17 (November 2015)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.17)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
 
 #### Summary of Changes
 The following summarizes the changes in this release:
@@ -23,7 +23,7 @@ The following summarizes the changes in this release:
 ### Release 3.12 (June 2015)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.12)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
  * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22June+2015%22)
 
 #### Summary of Changes
@@ -33,7 +33,7 @@ The following summarizes the changes in this release:
 ### Release 3.11 (March 2015)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.11)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
  * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22March+2015%22)
 
 #### Summary of Changes
@@ -45,7 +45,7 @@ The following summarizes the changes in this release:
 ### Release 3.9 (January 2015)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.9)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
  * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22January+2015%22)
 
 #### Summary of Changes
@@ -61,7 +61,7 @@ The following summarizes the changes in this release:
 ### Release 3.7 (November 2014)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.7)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
  * [Issue Tracking](https://github.com/craterdog/maven-parent-poms/issues?q=milestone%3A%22November+2014%22)
 
 #### Summary of Changes
@@ -79,7 +79,7 @@ The following summarizes the changes in this release:
 ### Release 3.6 (October 2014)
 
 #### Quick Links
- * [Artifacts](https://oss.sonatype.org/#nexus-search;gav~com.craterdog~maven-parent-poms~3.6)
+ * [Artifacts](https://oss.sonatype.org/#nexus-search;quick~com.craterdog.maven-parent-poms)
 
 #### Summary of Changes
 This is the first stable release of the `maven-parent-poms` project. The earlier releases were used to "boot strap" this project.
