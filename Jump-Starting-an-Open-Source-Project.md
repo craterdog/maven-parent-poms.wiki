@@ -177,7 +177,9 @@ Among the released artifacts for a Java project is a `jar` file containing the j
 1. Download and extract the latest version of the javadocs for this project:
 
     ```
-    $ curl -o ${jarfile} https://repo1.maven.org/maven2/com/craterdog/${repository}/${aggregator}/${version}/${jarfile}
+    $ url=https://oss.sonatype.org/service/local/repositories/releases/content
+    $ jarfile=${repository}-${version}-javadoc.jar
+    $ curl -o ${jarfile} ${url}/com/craterdog/${repository}/${version}/${jarfile}
     $ jar xvf ${jarfile}
     $ rm -rf META* ${jarfile}
     $ cd ..
